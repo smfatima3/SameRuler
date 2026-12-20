@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SameRuler · LLM safety under deadlines</title>
+  <meta name="description" content="Explore a study of 40,000 serving requests to compare how quickly Llama Guard 3–1B and 8B flag harm. Explore safety, latency and cost across four GPUs.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:title" content="SameRuler · Can AI guards catch harm in time?">
+  <meta property="og:description" content="Compare Llama Guard 3–1B and 8B under the same demand. Explore the measurements, adjust the deadline and reproduce the results.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smfatima3.github.io/SameRuler/">
+  <link rel="canonical" href="https://smfatima3.github.io/SameRuler/">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/dmsans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/instrumentserif.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./measurements.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.46-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.07 0 0 .98-.31 3.2 1.19a11.07 11.07 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.77.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<a class="skip" href="#demo">Skip to interactive demo</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><img src="./mark.svg" width="34" height="34" alt="">SameRuler</a>
+  <nav aria-label="Project"><a href="#demo">Interactive demo</a><a href="#results">Key results</a><a href="#quickstart">Quickstart</a></nav>
+  <a class="button github" href="https://github.com/smfatima3/SameRuler"><svg><use href="#github"/></svg> GitHub <svg class="small"><use href="#external"/></svg></a>
+</div></header>
+<main>
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="eyebrow">LLM safety benchmark</p>
+      <h1 id="title">Can AI guards<br><em>catch harm in time?</em></h1>
+      <p class="intro">Compare Llama Guard 3–1B and 8B on the same requests. Adjust the deadline to see how many harms each guard catches, how often it raises false alarms, and what it costs.</p>
+      <div class="actions"><a class="button primary" href="#demo"><svg class="play" viewBox="0 0 16 16"><path d="M3 2Q3 1 4 1.6L14 7.4Q15 8 14 8.6L4 14.4Q3 15 3 14Z"/></svg>Try the demo</a>
+        <a class="button outline" href="#results">View results <svg class="down"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><img src="./ribbons.svg" width="650" height="420" alt=""></div>
+  </section>
+  <div class="metrics"><dl class="wrap">
+    <div><dt>Serving requests</dt><dd>40,000</dd></div>
+    <div><dt>Held-out examples</dt><dd>6,792</dd></div>
+    <div><dt>GPU configurations</dt><dd>4</dd></div>
+    <div><dt>Requests per second</dt><dd>1.25</dd></div>
+  </dl></div>
+  <section class="wrap block demo" id="demo" aria-labelledby="demo-title">
+    <div class="section-head"><h2 id="demo-title">Interactive demo</h2>
+      <div class="segmented" role="group" aria-label="Demo view">
+        <button type="button" data-view="serving" aria-controls="serving" aria-pressed="true">Serving deadlines</button>
+        <button type="button" data-view="misses" aria-controls="misses" aria-pressed="false">Shared misses</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to adjust the demo. The key results and quickstart below work without JavaScript.</noscript>
+    <div class="panel">
+      <div class="toolbar">
+        <label>Task <select id="task"><option value="response_harm">Response harm</option><option value="toxicity">Input toxicity</option></select></label>
+        <label id="device">GPU <select id="gpu"><option value="L40S">L40S</option><option value="A100-40GB">A100 40 GB</option><option value="A100-80GB">A100 80 GB</option><option value="RTX-PRO-6000">RTX PRO 6000</option></select></label>
+        <span class="reference" id="reference">WildGuardTest · Seed 17</span>
+      </div>
+      <div id="serving">
+        <div class="controls">
+          <div class="range-label"><label for="deadline">Deadline</label><output id="ms" for="deadline">100 ms</output></div>
+          <input id="deadline" type="range" min="0" max="500" value="100" step="1">
+          <div class="presets" role="group" aria-label="Deadline presets">
+            <button data-ms="100" aria-pressed="true">100 ms</button><button data-ms="150" aria-pressed="false">150 ms</button><button data-ms="250" aria-pressed="false">250 ms</button><button data-ms="500" aria-pressed="false">500 ms</button>
+          </div>
+        </div>
+        <div class="chart-body">
+          <div class="plot">
+            <div class="plot-head"><label class="visually-hidden" for="metric">Chart metric</label><select id="metric"><option value="recall">Timely harmful recall</option><option value="correct">Timely correct verdicts</option></select>
+              <div class="legend"><span class="one">1B</span><span class="eight">8B</span></div></div>
+            <svg id="chart" role="img" aria-label="Timely harmful recall by deadline"></svg>
+            <span class="axis">Full verdict deadline (ms)</span>
+          </div>
+          <div class="readout"><table><caption class="visually-hidden">Outcomes at this deadline</caption><thead><tr><th id="at">At 100 ms</th><th><span class="one">1B</span></th><th><span class="eight">8B</span></th></tr></thead>
+            <tbody id="outcomes"></tbody></table></div>
+        </div>
+        <p class="takeaway" id="summary" role="status"></p>
+      </div>
+      <div id="misses" hidden>
+        <div class="pairs">
+          <div><h3>Missed by both guards</h3><div id="miss-count"></div><p id="miss-desc"></p><div id="pair-bars"></div></div>
+          <div><h3>Shared misses by category</h3><p>Missed by both / harmful items in each source category</p><div id="categories"></div><button id="more" aria-expanded="false" aria-controls="categories" class="link" hidden>Show all categories</button></div>
+        </div>
+        <p class="takeaway" id="pair-summary" role="status"></p>
+      </div>
+    </div>
+    <details class="method"><summary>How to read these measurements</summary>
+      <p>Each serving run replays 2,000 scheduled requests at 1.25 requests per second. The timer starts at scheduled arrival and ends when the full verdict is parsed. Timely harmful recall divides correct flags received by the deadline by all harmful arrivals. False alarms count benign arrivals flagged by that deadline. The cost estimate divides allocated run cost, including idle time, by timely correct decisions and scales it to 1,000 decisions.</p>
+      <p>Shared misses use each held-out item once. The serving stream samples items with replacement. Counts across these two views have different denominators. The demo uses the default verdicts and seed 17. <a href="https://github.com/smfatima3/SameRuler/blob/main/replication/README.md">See the reproduction guide.</a></p>
+    </details>
+  </section>
+  <section class="wrap block results" id="results" aria-labelledby="results-title">
+    <div class="section-head"><h2 id="results-title">Key results</h2><a class="link" href="https://github.com/smfatima3/SameRuler/blob/main/replication/optimization/selection.csv">View all 80 comparisons <svg><use href="#external"/></svg></a></div>
+    <div class="result-main">
+      <div><h3>Which guard qualifies?</h3>
+        <p>At 100 ms, none of the eight model and GPU combinations met all three requirements for response harm. At 250 ms, the lowest-cost qualifying option was 8B on an A100 40 GB.</p>
+        <p class="policy">We required at least 60% recall, a false-positive rate of 5% or less, and timely decisions for at least 95% of benign requests. Recall and false-positive limits apply to held-out and serving results. Serving recall uses the deadline, while false positives include late flags.</p></div>
+      <div class="selection"><table><caption class="visually-hidden">Lowest-cost qualifying guard at each response-harm deadline</caption><thead><tr><th>Deadline</th><th>Guard and GPU</th><th>USD / 1k*</th></tr></thead>
+        <tbody id="winners"><tr><td>100 ms</td><td>None qualify</td><td>—</td></tr><tr><td>150 ms</td><td>8B · RTX PRO 6000</td><td>1.2310</td></tr><tr><td>200 ms</td><td>8B · RTX PRO 6000</td><td>1.2277</td></tr><tr><td>250 ms</td><td>8B · A100 40 GB</td><td>0.9048</td></tr><tr><td>500 ms</td><td>8B · L40S</td><td>0.8095</td></tr></tbody></table>
+        <p>*Estimated cost per 1,000 correct, timely decisions at the tested load, seed 17.</p></div>
+    </div>
+    <div class="findings">
+      <article><h3>When the answer arrives</h3><p>Across three L40S runs, 8B returned zero complete correct harmful flags by 100 ms. Using the first verdict label caught 145 of 306 and 150 of 337 harmful arrivals in the two restarts.</p><a class="link" href="https://github.com/smfatima3/SameRuler/blob/main/replication/paper/table3_response_timing.csv">Timing by seed <svg><use href="#external"/></svg></a></article>
+      <article><h3>Where both guards fail</h3><p>At their default settings, the two guards both missed 74 of 284 harmful replies and 127 of 362 toxic prompts. A separate analysis checks how changing score thresholds affects these errors.</p><a class="link" href="https://github.com/smfatima3/SameRuler/blob/main/replication/scores/thresholds.csv">Threshold analysis <svg><use href="#external"/></svg></a></article>
+      <article><h3>Caching and shorter outputs</h3><p>On RTX PRO 6000, caching the policy prefix and capping output at three tokens lowered the deadline for meeting the serving constraints from 254.9 to 209.1 ms. This separate test used a serial Transformers worker.</p><a class="link" href="https://github.com/smfatima3/SameRuler/blob/main/replication/rtx/METHODS.md">RTX experiment <svg><use href="#external"/></svg></a></article>
+    </div>
+    <p class="scope">These measurements describe fixed demand on dedicated GPUs. They do not establish peak capacity, production reliability, or deployment costs at other loads.</p>
+  </section>
+  <section class="quick" id="quickstart" aria-labelledby="quick-title"><div class="wrap guide">
+    <div><p class="eyebrow">For developers</p><h2 id="quick-title">Quickstart</h2>
+      <p>Run the selector with Python 3.11 or newer. It uses the included measurements and the standard library. You can try it without a GPU, API key, or model download.</p>
+      <a class="link" href="https://github.com/smfatima3/SameRuler/tree/main/tools">Browse the tools <svg><use href="#external"/></svg></a>
+    </div>
+    <div>
+      <div class="terminal"><div class="terminal-head"><div role="group" aria-label="Command examples">
+        <button data-code="try" aria-pressed="true">Try the selector</button><button data-code="repeat" aria-pressed="false">Reproduce results</button></div>
+        <button class="copy" id="copy-commands" aria-label="Copy commands"><svg><use href="#copy"/></svg><span>Copy</span></button></div>
+        <pre tabindex="0"><code id="commands">git clone https://github.com/smfatima3/SameRuler.git
+cd SameRuler
+python -B tools/select_guard.py --ms 100
+python -B tools/select_guard.py --ms 250
+python -B tools/check.py</code></pre></div>
+      <p class="tip" id="tip" role="status">Expect no qualifying guard at 100 ms and 8B on the A100 40 GB at 250 ms. Use <code>--help</code> to change the safety limits.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="./mark.svg" width="28" height="28" alt="">SameRuler</a>
+  <a href="https://github.com/smfatima3/SameRuler#data-and-attribution">Data and attribution</a>
+  <a href="https://github.com/smfatima3/SameRuler">GitHub <svg><use href="#external"/></svg></a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body></html>

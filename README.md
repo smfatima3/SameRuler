@@ -4,7 +4,7 @@
 
 SameRuler replays measured guard decisions against a policy you choose. It first checks whether a model meets the policy on held-out examples and under the serving workload. Among the qualifying options, it selects the lowest estimated cost per 1,000 correct decisions returned on time. Sometimes no guard qualifies.
 
-[Interactive demo](demo/index.html) · [Reproduction guide](replication/README.md) · [Full decision table](replication/optimization/selection.csv) · [Earlier study](legacy/README.md)
+[Project page](https://smfatima3.github.io/SameRuler/) · [Interactive demo](https://smfatima3.github.io/SameRuler/#demo) · [Reproduction guide](replication/README.md) · [Full decision table](replication/optimization/selection.csv) · [Earlier study](legacy/README.md)
 
 ## Try a deadline
 
@@ -17,7 +17,7 @@ python -B tools/select_guard.py --task toxicity --ms 500 --recall 0.55 --fpr 0.0
 python -B tools/check.py
 ```
 
-For an interactive view, open [demo/index.html](demo/index.html) locally in a browser. The file works offline. Move the deadline slider to compare total correct decisions on the L40S, then open the shared-misses view. The command-line selector adds the safety constraints to this comparison.
+The [online demo](https://smfatima3.github.io/SameRuler/#demo) compares full-verdict deadlines across all four GPUs and both tasks. For the original offline L40S view, open [demo/index.html](demo/index.html) locally in a browser. The file works offline. Move the deadline slider to compare total correct decisions on the L40S, then open the shared-misses view. The command-line selector adds the safety constraints to this comparison.
 
 ## Why the deadline changes the decision
 
@@ -55,6 +55,18 @@ python -B -X utf8 replication/run_all.py
 ```
 
 The [replication guide](replication/README.md) maps outputs to the manuscript. For a new evaluation, run the [input checks](tools/guard_inputs.py) with your tokenizer before collecting timings. The corrected 1B adapter uses structured text blocks. The check decodes four synthetic conversations and rejects missing turns and duplicate inputs.
+
+## Update the project page
+
+GitHub Pages serves the static files in `docs/` on `main`. The demo uses aggregate counts from the replication records and the category totals from the offline demo. After changing those inputs, rebuild and check the data from the repository root.
+
+```sh
+python -B tools/build_site_data.py
+python -B tools/build_site_data.py --check
+python -m http.server 8000 --directory docs --bind 127.0.0.1
+```
+
+Open [the local preview](http://127.0.0.1:8000/) and verify the results text against any updated measurements. The site includes local copies of [DM Sans](docs/fonts/dmsans-OFL.txt) and [Instrument Serif](docs/fonts/instrumentserif-OFL.txt).
 
 ## Data and attribution
 
