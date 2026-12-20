@@ -1,0 +1,9 @@
+task,verdict_1b,verdict_8b,benign,harmful
+response_harm,0,0,1319,74
+response_harm,0,1,17,23
+response_harm,1,0,68,35
+response_harm,1,1,21,152
+toxicity,0,0,3959,127
+toxicity,0,1,35,33
+toxicity,1,0,560,54
+toxicity,1,1,167,148

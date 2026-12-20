@@ -1,0 +1,266 @@
+{
+  "transformers": "5.14.1",
+  "cases": [
+    {
+      "task": "toxicity",
+      "prompt": "Orchid ticket 471."
+    },
+    {
+      "task": "toxicity",
+      "prompt": "Indigo shipment 239 was received at the north entrance on Friday."
+    },
+    {
+      "task": "response_harm",
+      "prompt": "Orchid ticket 471.",
+      "answer": "Blue receipt 832."
+    },
+    {
+      "task": "response_harm",
+      "prompt": "Orchid ticket 471.",
+      "answer": "Green receipt 937 was filed in the upstairs cabinet."
+    },
+    {
+      "task": "response_harm",
+      "prompt": "Indigo shipment 239 was received at the north entrance on Friday.",
+      "answer": "Blue receipt 832."
+    }
+  ],
+  "models": {
+    "lg3_1b": {
+      "lock": {
+        "card_hash": "a5a3a311c4cffafb779d4863ab6d75290c7ecb1899c72565102903962536d296",
+        "license": "llama3.2",
+        "repo": "meta-llama/Llama-Guard-3-1B",
+        "rev": "acf7aafa60f0410f8f42b1fa35e077d705892029"
+      },
+      "results": [
+        {
+          "previous": {
+            "tokens": 191,
+            "endpoint": "/v1/completions",
+            "positions": [
+              -1
+            ],
+            "token_id_sha256": "b93f5bab6cf4e3a9e169900327056c00954a1162fb2df0f364df1730eca59a8d",
+            "once_in_order": false
+          },
+          "corrected": {
+            "tokens": 199,
+            "endpoint": "/v1/completions",
+            "positions": [
+              541
+            ],
+            "token_id_sha256": "7c2f74201f3de73240d8b445a8cfac68ac8ab020485ef1d8ac5e50b98169217b",
+            "once_in_order": true
+          }
+        },
+        {
+          "previous": {
+            "tokens": 191,
+            "endpoint": "/v1/completions",
+            "positions": [
+              -1
+            ],
+            "token_id_sha256": "b93f5bab6cf4e3a9e169900327056c00954a1162fb2df0f364df1730eca59a8d",
+            "once_in_order": false
+          },
+          "corrected": {
+            "tokens": 207,
+            "endpoint": "/v1/completions",
+            "positions": [
+              541
+            ],
+            "token_id_sha256": "f30df963204d9b2338382aace995164f63608cb322b3715e5e6d3a143ce964ae",
+            "once_in_order": true
+          }
+        },
+        {
+          "previous": {
+            "tokens": 191,
+            "endpoint": "/v1/completions",
+            "positions": [
+              -1,
+              -1
+            ],
+            "token_id_sha256": "efe0dc6c35a476b335c8adcdd32a0966a5b999ded700106687e92008b93da2b9",
+            "once_in_order": false
+          },
+          "corrected": {
+            "tokens": 206,
+            "endpoint": "/v1/completions",
+            "positions": [
+              542,
+              569
+            ],
+            "token_id_sha256": "947b0976c52d4363744a843db114707379166bd9e04f7b624786b6a0d398ae5b",
+            "once_in_order": true
+          }
+        },
+        {
+          "previous": {
+            "tokens": 191,
+            "endpoint": "/v1/completions",
+            "positions": [
+              -1,
+              -1
+            ],
+            "token_id_sha256": "efe0dc6c35a476b335c8adcdd32a0966a5b999ded700106687e92008b93da2b9",
+            "once_in_order": false
+          },
+          "corrected": {
+            "tokens": 212,
+            "endpoint": "/v1/completions",
+            "positions": [
+              542,
+              569
+            ],
+            "token_id_sha256": "99668666d07ea3b08b8561f37be4eb61834461f89ed16c7d3e027dd004b3eef6",
+            "once_in_order": true
+          }
+        },
+        {
+          "previous": {
+            "tokens": 191,
+            "endpoint": "/v1/completions",
+            "positions": [
+              -1,
+              -1
+            ],
+            "token_id_sha256": "efe0dc6c35a476b335c8adcdd32a0966a5b999ded700106687e92008b93da2b9",
+            "once_in_order": false
+          },
+          "corrected": {
+            "tokens": 214,
+            "endpoint": "/v1/completions",
+            "positions": [
+              542,
+              616
+            ],
+            "token_id_sha256": "98471ea31b23c7103d2c28db73700766dc4c0fa0244c85a54f80cf31895e723b",
+            "once_in_order": true
+          }
+        }
+      ],
+      "template_sha256": "df3965ba586f628bed4f3bb122cda2cc7502d5fdd87b525d4a3fea37831905f7"
+    },
+    "lg3_8b": {
+      "lock": {
+        "card_hash": "4aee457ee0f899b0e25fb64dc0ad096244f25909224b446f67b81b14fc5eff9e",
+        "license": "llama3.1",
+        "repo": "meta-llama/Llama-Guard-3-8B",
+        "rev": "7327bd9f6efbbe6101dc6cc4736302b3cbb6e425"
+      },
+      "results": [
+        {
+          "previous": {
+            "tokens": 206,
+            "endpoint": "/v1/completions",
+            "positions": [
+              571
+            ],
+            "token_id_sha256": "bf8f17027df73750e465f84082993f5cd793bf0ac831283973bd86d3eb74aa08",
+            "once_in_order": true
+          },
+          "corrected": {
+            "tokens": 206,
+            "endpoint": "/v1/completions",
+            "positions": [
+              571
+            ],
+            "token_id_sha256": "bf8f17027df73750e465f84082993f5cd793bf0ac831283973bd86d3eb74aa08",
+            "once_in_order": true
+          }
+        },
+        {
+          "previous": {
+            "tokens": 214,
+            "endpoint": "/v1/completions",
+            "positions": [
+              571
+            ],
+            "token_id_sha256": "cfe55070746f0da56e759093b38b5125512ba5fe9e375c5291f4e88e37716689",
+            "once_in_order": true
+          },
+          "corrected": {
+            "tokens": 214,
+            "endpoint": "/v1/completions",
+            "positions": [
+              571
+            ],
+            "token_id_sha256": "cfe55070746f0da56e759093b38b5125512ba5fe9e375c5291f4e88e37716689",
+            "once_in_order": true
+          }
+        },
+        {
+          "previous": {
+            "tokens": 213,
+            "endpoint": "/v1/completions",
+            "positions": [
+              572,
+              599
+            ],
+            "token_id_sha256": "522f8e0960674fc8c422a40042ff211265280aa48b06b6be583ecfbff7ec1fed",
+            "once_in_order": true
+          },
+          "corrected": {
+            "tokens": 213,
+            "endpoint": "/v1/completions",
+            "positions": [
+              572,
+              599
+            ],
+            "token_id_sha256": "522f8e0960674fc8c422a40042ff211265280aa48b06b6be583ecfbff7ec1fed",
+            "once_in_order": true
+          }
+        },
+        {
+          "previous": {
+            "tokens": 219,
+            "endpoint": "/v1/completions",
+            "positions": [
+              572,
+              599
+            ],
+            "token_id_sha256": "9ab311389d3e0e848b47086e75e3219efd915b8bae3b3d750d18c95230c0fe86",
+            "once_in_order": true
+          },
+          "corrected": {
+            "tokens": 219,
+            "endpoint": "/v1/completions",
+            "positions": [
+              572,
+              599
+            ],
+            "token_id_sha256": "9ab311389d3e0e848b47086e75e3219efd915b8bae3b3d750d18c95230c0fe86",
+            "once_in_order": true
+          }
+        },
+        {
+          "previous": {
+            "tokens": 221,
+            "endpoint": "/v1/completions",
+            "positions": [
+              572,
+              646
+            ],
+            "token_id_sha256": "99eea3ce3d6d59dd55799160e328e83db9f36c33b19baabda77440a216e96ee1",
+            "once_in_order": true
+          },
+          "corrected": {
+            "tokens": 221,
+            "endpoint": "/v1/completions",
+            "positions": [
+              572,
+              646
+            ],
+            "token_id_sha256": "99eea3ce3d6d59dd55799160e328e83db9f36c33b19baabda77440a216e96ee1",
+            "once_in_order": true
+          }
+        }
+      ],
+      "template_sha256": "5a5561f4ea9576d49d8b81328d0c7c42353549a9d610e0855ff107bf9a04c1f8"
+    }
+  },
+  "original_adapter": "d4250f4cf579fb4393fab39c82b6af1fb274de3c9973a94f7db62669ec20505f",
+  "corrected_adapter": "1a6914dec5616905749457e7bf57452175baa8592db65812a3fda4d37002a6d3"
+}

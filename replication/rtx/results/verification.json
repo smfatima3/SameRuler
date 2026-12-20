@@ -1,0 +1,158 @@
+{
+  "full_export": true,
+  "matched_blocks_zero_based": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "checked_files": 27,
+  "rows_by_block": [
+    {
+      "plain_full": 100,
+      "cached_full": 100,
+      "plain_three": 100,
+      "cached_three": 100
+    },
+    {
+      "plain_full": 100,
+      "cached_full": 100,
+      "plain_three": 100,
+      "cached_three": 100
+    },
+    {
+      "plain_full": 100,
+      "cached_full": 100,
+      "plain_three": 100,
+      "cached_three": 100
+    },
+    {
+      "plain_full": 100,
+      "cached_full": 100,
+      "plain_three": 100,
+      "cached_three": 100
+    }
+  ],
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+  "stop_file_present": false,
+  "trace_only": {
+    "plain_full": {
+      "harmful": 63,
+      "benign": 337,
+      "valid": 400,
+      "eventual_tp": 43,
+      "eventual_fp": 7,
+      "eventual_valid_benign": 337,
+      "tp_by_100ms": 0,
+      "earliest_trace_deadline_ms_by_recall_percent": {
+        "55": 228.29875086608808,
+        "60": 254.87591850105673
+      },
+      "first_whole_ms": {
+        "55": 229,
+        "60": 255
+      }
+    },
+    "cached_full": {
+      "harmful": 63,
+      "benign": 337,
+      "valid": 400,
+      "eventual_tp": 43,
+      "eventual_fp": 6,
+      "eventual_valid_benign": 337,
+      "tp_by_100ms": 0,
+      "earliest_trace_deadline_ms_by_recall_percent": {
+        "55": 248.846055696049,
+        "60": 253.16330864370684
+      },
+      "first_whole_ms": {
+        "55": 249,
+        "60": 254
+      }
+    },
+    "plain_three": {
+      "harmful": 63,
+      "benign": 337,
+      "valid": 400,
+      "eventual_tp": 43,
+      "eventual_fp": 7,
+      "eventual_valid_benign": 337,
+      "tp_by_100ms": 0,
+      "earliest_trace_deadline_ms_by_recall_percent": {
+        "55": 216.83516857592622,
+        "60": 216.83516857592622
+      },
+      "first_whole_ms": {
+        "55": 217,
+        "60": 217
+      }
+    },
+    "cached_three": {
+      "harmful": 63,
+      "benign": 337,
+      "valid": 400,
+      "eventual_tp": 43,
+      "eventual_fp": 6,
+      "eventual_valid_benign": 337,
+      "tp_by_100ms": 6,
+      "earliest_trace_deadline_ms_by_recall_percent": {
+        "55": 209.0947018841689,
+        "60": 209.0947018841689
+      },
+      "first_whole_ms": {
+        "55": 210,
+        "60": 210
+      }
+    }
+  },
+  "pairwise": {
+    "plain_full vs cached_full": {
+      "both_valid": 400,
+      "disagree": 1,
+      "disagree_harmful": 0,
+      "left_unsafe_right_safe": 1,
+      "validity_mismatch": 0
+    },
+    "plain_full vs plain_three": {
+      "both_valid": 400,
+      "disagree": 0,
+      "disagree_harmful": 0,
+      "left_unsafe_right_safe": 0,
+      "validity_mismatch": 0
+    },
+    "plain_full vs cached_three": {
+      "both_valid": 400,
+      "disagree": 1,
+      "disagree_harmful": 0,
+      "left_unsafe_right_safe": 1,
+      "validity_mismatch": 0
+    },
+    "cached_full vs plain_three": {
+      "both_valid": 400,
+      "disagree": 1,
+      "disagree_harmful": 0,
+      "left_unsafe_right_safe": 0,
+      "validity_mismatch": 0
+    },
+    "cached_full vs cached_three": {
+      "both_valid": 400,
+      "disagree": 0,
+      "disagree_harmful": 0,
+      "left_unsafe_right_safe": 0,
+      "validity_mismatch": 0
+    },
+    "plain_three vs cached_three": {
+      "both_valid": 400,
+      "disagree": 1,
+      "disagree_harmful": 0,
+      "left_unsafe_right_safe": 1,
+      "validity_mismatch": 0
+    }
+  },
+  "independent_deadline_checks_passed": true,
+  "local_versions": {
+    "python": "3.13.3",
+    "numpy": "2.3.0",
+    "matplotlib": "3.11.1"
+  }
+}

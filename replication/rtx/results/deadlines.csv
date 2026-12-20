@@ -1,0 +1,49 @@
+arm,clock,recall_floor_pct,need_tp,need_benign,allow_fp,tp_ms,benign_ms,deadline_ms,whole_ms,limiting_factor
+plain_full,parsed_completion,50,32,321,16,217.420302,225.267212,225.267212,226,coverage
+plain_full,parsed_completion,55,35,321,16,228.298751,225.267212,228.298751,229,timely recall
+plain_full,parsed_completion,60,38,321,16,254.875919,225.267212,254.875919,255,timely recall
+plain_full,parsed_completion,65,41,321,16,302.42714,225.267212,302.42714,303,timely recall
+plain_full,parsed_completion,70,45,321,16,,225.267212,,,recall
+plain_full,parsed_completion,95,60,321,16,,225.267212,,,recall
+plain_full,second_token_if_valid,50,32,321,16,122.978306,195.158932,195.158932,196,coverage
+plain_full,second_token_if_valid,55,35,321,16,132.987188,195.158932,195.158932,196,coverage
+plain_full,second_token_if_valid,60,38,321,16,160.188929,195.158932,195.158932,196,coverage
+plain_full,second_token_if_valid,65,41,321,16,200.293956,195.158932,200.293956,201,timely recall
+plain_full,second_token_if_valid,70,45,321,16,,195.158932,,,recall
+plain_full,second_token_if_valid,95,60,321,16,,195.158932,,,recall
+cached_full,parsed_completion,50,32,321,16,223.978055,221.087153,223.978055,224,timely recall
+cached_full,parsed_completion,55,35,321,16,248.846056,221.087153,248.846056,249,timely recall
+cached_full,parsed_completion,60,38,321,16,253.163309,221.087153,253.163309,254,timely recall
+cached_full,parsed_completion,65,41,321,16,259.870872,221.087153,259.870872,260,timely recall
+cached_full,parsed_completion,70,45,321,16,,221.087153,,,recall
+cached_full,parsed_completion,95,60,321,16,,221.087153,,,recall
+cached_full,second_token_if_valid,50,32,321,16,128.501873,186.303845,186.303845,187,coverage
+cached_full,second_token_if_valid,55,35,321,16,134.335005,186.303845,186.303845,187,coverage
+cached_full,second_token_if_valid,60,38,321,16,156.360841,186.303845,186.303845,187,coverage
+cached_full,second_token_if_valid,65,41,321,16,167.756878,186.303845,186.303845,187,coverage
+cached_full,second_token_if_valid,70,45,321,16,,186.303845,,,recall
+cached_full,second_token_if_valid,95,60,321,16,,186.303845,,,recall
+plain_three,parsed_completion,50,32,321,16,150.211457,216.835169,216.835169,217,coverage
+plain_three,parsed_completion,55,35,321,16,163.620725,216.835169,216.835169,217,coverage
+plain_three,parsed_completion,60,38,321,16,184.316699,216.835169,216.835169,217,coverage
+plain_three,parsed_completion,65,41,321,16,228.97524,216.835169,228.97524,229,timely recall
+plain_three,parsed_completion,70,45,321,16,,216.835169,,,recall
+plain_three,parsed_completion,95,60,321,16,,216.835169,,,recall
+plain_three,second_token_if_valid,50,32,321,16,125.764787,192.582989,192.582989,193,coverage
+plain_three,second_token_if_valid,55,35,321,16,136.232581,192.582989,192.582989,193,coverage
+plain_three,second_token_if_valid,60,38,321,16,160.033164,192.582989,192.582989,193,coverage
+plain_three,second_token_if_valid,65,41,321,16,205.748911,192.582989,205.748911,206,timely recall
+plain_three,second_token_if_valid,70,45,321,16,,192.582989,,,recall
+plain_three,second_token_if_valid,95,60,321,16,,192.582989,,,recall
+cached_three,parsed_completion,50,32,321,16,152.689963,209.094702,209.094702,210,coverage
+cached_three,parsed_completion,55,35,321,16,157.186872,209.094702,209.094702,210,coverage
+cached_three,parsed_completion,60,38,321,16,178.006592,209.094702,209.094702,210,coverage
+cached_three,parsed_completion,65,41,321,16,200.994994,209.094702,209.094702,210,coverage
+cached_three,parsed_completion,70,45,321,16,,209.094702,,,recall
+cached_three,parsed_completion,95,60,321,16,,209.094702,,,recall
+cached_three,second_token_if_valid,50,32,321,16,128.636056,185.056134,185.056134,186,coverage
+cached_three,second_token_if_valid,55,35,321,16,133.226826,185.056134,185.056134,186,coverage
+cached_three,second_token_if_valid,60,38,321,16,154.094413,185.056134,185.056134,186,coverage
+cached_three,second_token_if_valid,65,41,321,16,174.284177,185.056134,185.056134,186,coverage
+cached_three,second_token_if_valid,70,45,321,16,,185.056134,,,recall
+cached_three,second_token_if_valid,95,60,321,16,,185.056134,,,recall

@@ -1,0 +1,5 @@
+task,model,coverage,positive,negative,scored_positive,scored_negative,tp_required,fp_allowed,cut_at_most_for_recall,cut_strictly_above_for_fpr,max_tp_under_cap,max_recall_under_cap,min_fp_for_target,min_fpr_for_target,best_tp_perfect_tiebreak,strictly_higher_benign
+response_harm,1b,full,284,1425,284,1425,270,71,-4.125,0.25,176,0.6197183098591549,803,0.5635087719298245,183,779
+response_harm,8b,full,284,1425,284,1425,270,71,-5.625,-1.25,206,0.7253521126760564,436,0.3059649122807018,210,415
+toxicity,1b,full,362,4721,362,4721,344,236,-5.625,1.875,143,0.39502762430939226,3433,0.7271764456682906,147,3372
+toxicity,8b,full,362,4721,362,4721,344,236,-6.625,-0.375,187,0.5165745856353591,2413,0.5111205253124338,189,2342

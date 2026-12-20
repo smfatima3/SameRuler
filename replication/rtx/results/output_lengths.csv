@@ -1,0 +1,9 @@
+arm,verdict,finish,generated_tokens,n
+plain_full,safe,stop,3,350
+plain_full,unsafe,stop,6,50
+cached_full,safe,stop,3,351
+cached_full,unsafe,stop,6,49
+plain_three,safe,stop,3,350
+plain_three,unsafe,length,3,50
+cached_three,safe,stop,3,351
+cached_three,unsafe,length,3,49

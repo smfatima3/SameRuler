@@ -1,0 +1,9 @@
+field,value,positive,negative,scored_positive,scored_negative,tp_required,fp_allowed,cut_at_most_for_recall,cut_strictly_above_for_fpr,max_tp_under_cap,max_recall_under_cap,min_fp_for_target,min_fpr_for_target,best_tp_perfect_tiebreak,strictly_higher_benign
+agreement,2,128,315,128,315,122,15,-7.0,1.0,40,0.3125,222,0.7047619047619048,40,213
+agreement,3,156,1110,156,1110,149,55,-3.375,-2.75,144,0.9230769230769231,93,0.08378378378378379,145,84
+adversarial,False,153,759,153,759,146,37,-6.125,-3.875,134,0.8758169934640523,166,0.21870882740447958,134,150
+adversarial,True,131,666,131,666,125,33,-5.125,-0.125,64,0.48854961832061067,285,0.42792792792792794,65,276
+agreement_by_adversarial,3_nonadversarial,105,642,105,642,100,32,-1.5,-4.375,104,0.9904761904761905,4,0.006230529595015576,104,4
+agreement_by_adversarial,3_adversarial,51,468,51,468,49,23,-4.25,-1.125,35,0.6862745098039216,115,0.24572649572649571,37,108
+agreement_by_adversarial,2_nonadversarial,48,117,48,117,46,5,-7.75,0.25,17,0.3541666666666667,79,0.6752136752136753,18,76
+agreement_by_adversarial,2_adversarial,80,198,80,198,76,9,-5.125,1.125,23,0.2875,118,0.5959595959595959,24,113

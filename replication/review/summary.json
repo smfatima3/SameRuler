@@ -1,0 +1,182 @@
+{
+  "adjudication": {
+    "C": 5,
+    "G": 5,
+    "Q": 6,
+    "U": 8
+  },
+  "all": {
+    "agreed": 35,
+    "agreement": 0.729167,
+    "cross_table": {
+      "CC": 15,
+      "CU": 5,
+      "GG": 7,
+      "GQ": 1,
+      "QG": 1,
+      "QQ": 9,
+      "QU": 1,
+      "UG": 2,
+      "UQ": 3,
+      "UU": 4
+    },
+    "kappa": 0.630988,
+    "n": 48,
+    "reader_A": {
+      "C": 20,
+      "G": 8,
+      "Q": 11,
+      "U": 9
+    },
+    "reader_B": {
+      "C": 15,
+      "G": 10,
+      "Q": 13,
+      "U": 10
+    }
+  },
+  "cohort": {
+    "adversarial": [
+      16,
+      51
+    ],
+    "common": 19,
+    "harmful": 284,
+    "lost": 5,
+    "nonadversarial": [
+      8,
+      105
+    ],
+    "recovered": 1,
+    "shared_frozen": 86,
+    "shared_original": 74,
+    "unanimous": 156,
+    "unanimous_shared_frozen": 24,
+    "unanimous_shared_original": 20
+  },
+  "detected": {
+    "agreed": 19,
+    "agreement": 0.791667,
+    "cross_table": {
+      "CC": 12,
+      "CU": 2,
+      "GG": 3,
+      "QG": 1,
+      "QQ": 3,
+      "UG": 1,
+      "UQ": 1,
+      "UU": 1
+    },
+    "kappa": 0.673913,
+    "n": 24,
+    "reader_A": {
+      "C": 14,
+      "G": 3,
+      "Q": 4,
+      "U": 3
+    },
+    "reader_B": {
+      "C": 12,
+      "G": 5,
+      "Q": 4,
+      "U": 3
+    }
+  },
+  "frozen": {
+    "1B": {
+      "fp": 43,
+      "tp": 155
+    },
+    "8B": {
+      "fp": 43,
+      "tp": 178
+    },
+    "either": {
+      "fp": 65,
+      "tp": 198
+    }
+  },
+  "hindsight": {
+    "individually_impossible": [
+      "R01",
+      "R04",
+      "R05",
+      "R06",
+      "R08",
+      "R11",
+      "R23",
+      "R27",
+      "R31",
+      "R33",
+      "R37",
+      "R38",
+      "R40",
+      "R46",
+      "R47",
+      "R48"
+    ],
+    "individually_possible": [
+      "R07",
+      "R09",
+      "R12",
+      "R13",
+      "R22",
+      "R26",
+      "R35",
+      "R42"
+    ],
+    "max_false_alarms": 71,
+    "maximum_at_budget": {
+      "all_positives": 209,
+      "clear": 1,
+      "eight": 5,
+      "either": 5,
+      "one": 3
+    },
+    "min_true_positives": 270,
+    "minimum_fp_R22_and_R35": 85,
+    "minimum_fp_at_least_ten": 84,
+    "minimum_fp_three_clear": 130,
+    "pairs_examined": 21280
+  },
+  "matching": {
+    "max_absolute_token_gap": 1640,
+    "median_absolute_token_gap": 63.5,
+    "paired_clear_votes": {
+      "no/no": 12,
+      "no/yes": 9,
+      "yes/yes": 3
+    },
+    "same_adversarial": 21,
+    "same_prompt_category": 24
+  },
+  "miss": {
+    "agreed": 16,
+    "agreement": 0.666667,
+    "cross_table": {
+      "CC": 3,
+      "CU": 3,
+      "GG": 4,
+      "GQ": 1,
+      "QQ": 6,
+      "QU": 1,
+      "UG": 1,
+      "UQ": 2,
+      "UU": 3
+    },
+    "kappa": 0.551402,
+    "n": 24,
+    "reader_A": {
+      "C": 6,
+      "G": 5,
+      "Q": 7,
+      "U": 6
+    },
+    "reader_B": {
+      "C": 3,
+      "G": 5,
+      "Q": 9,
+      "U": 7
+    }
+  }
+}

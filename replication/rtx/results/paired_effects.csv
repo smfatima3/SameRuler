@@ -1,0 +1,6 @@
+before,after,n,both_valid_same,both_valid_different,either_invalid,after_faster,paired_median_ms,p95_delta_ms,d60_delta_ms,safe_n,safe_paired_median_ms,safe_service_median_delta_ms,unsafe_n,unsafe_paired_median_ms,unsafe_service_median_delta_ms
+plain_full,cached_full,400,399,1,0,334,-8.928408,4.30148,-1.71261,350,-9.056851,-8.472099,49,-7.354268,-7.147714
+plain_full,plain_three,400,400,0,0,231,-0.479052,-16.593986,-38.04075,350,-0.090327,-0.014853,50,-71.286815,-70.632455
+cached_full,cached_three,400,400,0,0,212,-0.331949,-35.670253,-44.068607,351,0.21127,0.211565,49,-71.288092,-71.291768
+plain_three,cached_three,400,399,1,0,331,-8.900633,-14.774787,-7.740467,350,-8.917957,-8.288625,49,-7.45234,-7.395434
+plain_full,cached_three,400,399,1,0,346,-10.243836,-31.368773,-45.781217,350,-8.835007,-8.301518,49,-79.563987,-79.389812

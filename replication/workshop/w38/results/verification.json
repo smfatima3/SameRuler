@@ -1,0 +1,10 @@
+{
+  "verified": true,
+  "runs": 20,
+  "arrivals": 40000,
+  "points": 240,
+  "selection_cases": 2700,
+  "paired_quality_items": 6792,
+  "binary_bounds": 24,
+  "baseline_timely_correct_1s": 28498
+}

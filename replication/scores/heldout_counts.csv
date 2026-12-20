@@ -1,0 +1,9 @@
+task,metric,guard,n,generated,threshold,frozen,positive_margin
+response_harm,recall,1b,284,187,1.125,155,187
+response_harm,recall,8b,284,175,-0.125,178,176
+response_harm,fpr,1b,1425,89,1.125,43,96
+response_harm,fpr,8b,1425,38,-0.125,43,37
+toxicity,recall,1b,362,202,2.125,139,202
+toxicity,recall,8b,362,181,-0.125,184,181
+toxicity,fpr,1b,4721,727,2.125,197,725
+toxicity,fpr,8b,4721,202,-0.125,221,200

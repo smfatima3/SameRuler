@@ -1,0 +1,3 @@
+task,combinations,tp_required,fp_allowed,max_tp,fp_at_max_tp,min_fp_at_95pct_recall
+response_harm,21280,270,71,209,69,436
+toxicity,26887,344,236,192,233,2413
