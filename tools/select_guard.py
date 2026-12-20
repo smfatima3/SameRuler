@@ -68,7 +68,10 @@ def main():
         print(f"{r['device']:13} {r['model']:8} {count:12} {r['timely_recall']:10.1%}"
               f" {r['unit_cost']:12.4f}   {', '.join(r['failed']) or '-'}")
     winner = next((r for r in candidates if not r["failed"]), None)
-    print("Selected", winner["device"], winner["model"]) if winner else print("No qualifying guard")
+    if winner:
+        print("Selected", winner["device"], winner["model"])
+    else:
+        print("No qualifying guard")
 
 
 if __name__ == "__main__":

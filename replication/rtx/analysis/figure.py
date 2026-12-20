@@ -59,7 +59,8 @@ def plot(path,folder):
     fig.legend(handles,['Full','Full + cache','3 tokens','3 tokens + cache'],loc='upper center',
                ncol=4,frameon=False,columnspacing=2,handlelength=2.6,bbox_to_anchor=(.51,1.01),fontsize=9)
     for ext in ('png','pdf'):
-        fig.savefig(folder/('rtx_deadlines.'+ext),dpi=220,facecolor='white')
+        metadata = {'CreationDate': None} if ext == 'pdf' else None
+        fig.savefig(folder/('rtx_deadlines.'+ext), dpi=220, facecolor='white', metadata=metadata)
     plt.close(fig)
 
 if __name__=='__main__':plot(Path(sys.argv[1]),Path(sys.argv[2]))
